@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import importlib
 import logging
 import threading
 from typing import TYPE_CHECKING, Any
@@ -15,20 +16,18 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-try:
-    import rclpy
-    from rclpy.executors import SingleThreadedExecutor
-    from rclpy.node import Node
-    from rclpy.qos import QoSProfile
-    from std_msgs.msg import UInt8MultiArray
+_rclpy: Any = None
+_SingleThreadedExecutor: Any = None
+_QoSProfile: Any = None
+_UInt8MultiArray: Any = None
 
+try:
+    _rclpy = importlib.import_module("rclpy")
+    _SingleThreadedExecutor = importlib.import_module("rclpy.executors").SingleThreadedExecutor
+    _QoSProfile = importlib.import_module("rclpy.qos").QoSProfile
+    _UInt8MultiArray = importlib.import_module("std_msgs.msg").UInt8MultiArray
     ROS2_AVAILABLE = True
 except ImportError:  # pragma: no cover - covered in non-ROS environments
-    rclpy = None
-    SingleThreadedExecutor = None
-    Node = Any
-    QoSProfile = None
-    UInt8MultiArray = None
     ROS2_AVAILABLE = False
 
 
@@ -77,16 +76,16 @@ class Ros2BridgeTransport(BaseTransport):
         self._loop = asyncio.get_running_loop()
         self._running = True
 
-        if not rclpy.ok():
-            rclpy.init()
+        if not _rclpy.ok():
+            _rclpy.init()
             self._owns_rclpy_init = True
 
-        self._node = rclpy.create_node(self._config.node_name)
-        qos = QoSProfile(depth=self._config.qos_depth)
+        self._node = _rclpy.create_node(self._config.node_name)
+        qos = _QoSProfile(depth=self._config.qos_depth)
 
         for topic in self._config.inbound_topics:
             sub = self._node.create_subscription(
-                UInt8MultiArray,
+                _UInt8MultiArray,
                 topic,
                 lambda msg, t=topic: self._on_ros_message(t, msg),
                 qos,
@@ -94,9 +93,9 @@ class Ros2BridgeTransport(BaseTransport):
             self._subscriptions.append(sub)
 
         for topic in self._config.outbound_command_topics:
-            self._publishers[topic] = self._node.create_publisher(UInt8MultiArray, topic, qos)
+            self._publishers[topic] = self._node.create_publisher(_UInt8MultiArray, topic, qos)
 
-        self._executor = SingleThreadedExecutor()
+        self._executor = _SingleThreadedExecutor()
         self._executor.add_node(self._node)
         self._spin_thread = threading.Thread(
             target=self._spin_loop,
@@ -114,7 +113,7 @@ class Ros2BridgeTransport(BaseTransport):
         )
 
     def _spin_loop(self) -> None:
-        while self._running and rclpy.ok():
+        while self._running and _rclpy.ok():
             try:
                 self._executor.spin_once(timeout_sec=0.1)
             except Exception:
@@ -165,8 +164,8 @@ class Ros2BridgeTransport(BaseTransport):
         self._subscriptions.clear()
         self._publishers.clear()
 
-        if self._owns_rclpy_init and ROS2_AVAILABLE and rclpy.ok():
-            rclpy.shutdown()
+        if self._owns_rclpy_init and ROS2_AVAILABLE and _rclpy.ok():
+            _rclpy.shutdown()
             self._owns_rclpy_init = False
 
     async def publish_upstream(self, topic: str, payload: bytes) -> None:
@@ -181,10 +180,10 @@ class Ros2BridgeTransport(BaseTransport):
             raise TransportError("ROS 2 bridge node is not running")
         pub = self._publishers.get(topic)
         if pub is None:
-            qos = QoSProfile(depth=self._config.qos_depth)
-            pub = self._node.create_publisher(UInt8MultiArray, topic, qos)
+            qos = _QoSProfile(depth=self._config.qos_depth)
+            pub = self._node.create_publisher(_UInt8MultiArray, topic, qos)
             self._publishers[topic] = pub
 
-        msg = UInt8MultiArray()
+        msg = _UInt8MultiArray()
         msg.data = list(payload)
         pub.publish(msg)
