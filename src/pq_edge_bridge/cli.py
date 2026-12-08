@@ -134,11 +134,11 @@ def encrypt(
         raise typer.Exit(code=2)
 
     try:
-        payload = (
-            input_file.read_bytes()
-            if input_file is not None
-            else message.encode("utf-8")  # type: ignore[union-attr]
-        )
+        if input_file is not None:
+            payload = input_file.read_bytes()
+        else:
+            assert message is not None
+            payload = message.encode("utf-8")
         kem_pk = load_key_bytes(peer_kem_pub, expected_length=ML_KEM_768_PUBLIC_KEY_BYTES)
         sig_sk = load_key_bytes(sig_key, expected_length=ML_DSA_65_SECRET_KEY_BYTES)
         envelope = pack_envelope(

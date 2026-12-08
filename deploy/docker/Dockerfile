@@ -42,6 +42,12 @@ RUN python -m venv /opt/venv && \
 
 FROM python:${PYTHON_VERSION}-slim-bookworm AS runtime
 
+LABEL org.opencontainers.image.title="pq-edge-bridge" \
+      org.opencontainers.image.description="Post-Quantum Telemetry Bridge for Edge, IoT, and Robotics (ML-KEM-768 + ML-DSA-65 + AES-256-GCM)" \
+      org.opencontainers.image.source="https://github.com/PelleNybe/pq-edge-bridge" \
+      org.opencontainers.image.licenses="Apache-2.0" \
+      org.opencontainers.image.vendor="Corax CoLAB"
+
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
     libssl3 \
     ca-certificates \

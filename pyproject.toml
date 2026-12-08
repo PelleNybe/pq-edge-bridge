@@ -42,7 +42,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "cryptography>=50.0.2",
+    "cryptography>=51.0.1",
     "liboqs-python>=0.16.0.2,<0.17.0",
     "paho-mqtt>=2.2.0",
     "pydantic>=2.14.4",
@@ -64,7 +64,7 @@ dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.6",
-    "types-PyYAML>=6.0.12.20261122",
+    "types-PyYAML>=6.0.12.20261206",
 ]
 
 [project.scripts]
@@ -121,9 +121,6 @@ warn_unused_ignores = true
 [[tool.mypy.overrides]]
 module = [
     "oqs",
-    "rclpy",
-    "rclpy.*",
-    "std_msgs.*",
 ]
 ignore_missing_imports = true
 

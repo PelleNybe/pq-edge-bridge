@@ -107,10 +107,7 @@ class _MiniMqttBroker:
         pkt_id = self._next_pkt_id
         self._next_pkt_id = (self._next_pkt_id % 65535) + 1
         body = (
-            struct.pack(">H", len(topic_bytes))
-            + topic_bytes
-            + struct.pack(">H", pkt_id)
-            + payload
+            struct.pack(">H", len(topic_bytes)) + topic_bytes + struct.pack(">H", pkt_id) + payload
         )
         frame = bytes([0x32]) + self._encode_remaining_length(len(body)) + body
         for writer, filters in list(self._subs.items()):

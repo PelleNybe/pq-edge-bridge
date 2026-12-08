@@ -23,7 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Opt-in localhost `/healthz` and Prometheus `/metrics` HTTP endpoint (`observability.py`).
   - Runnable MQTT/ROS 2 configuration templates and cloud receiver example (`examples/`).
   - Weekly Dependabot configuration (`.github/dependabot.yml`) for `pip`, `github-actions`, and `docker`.
-  - Updated minimum dependency bounds to verified latest releases (`cryptography>=50.0.2`, `pydantic>=2.14.4`, `paho-mqtt>=2.2.0`, `typer>=0.29.3`, `rich>=15.0.0`, `pyyaml>=6.0.4`).
+  - Updated minimum dependency bounds to verified latest releases (`cryptography>=51.0.1`, `pydantic>=2.14.4`, `paho-mqtt>=2.2.0`, `typer>=0.29.3`, `rich>=15.0.0`, `pyyaml>=6.0.4`).
+  - Hardened GitHub Actions CI (`permissions: contents: read`, `concurrency`, isolated `/opt/liboqs` cache, Python 3.11–3.13 matrix, `ruff format --check`, and updated actions to `checkout@v7`, `setup-python@v7`, `cache@v6`, `setup-qemu-action@v4`, `build-push-action@v7`).
   - Real benchmark suite (`benchmarks/run_benchmarks.py`) for latency, throughput, wire overhead, CPU, and RSS memory.
   - Reproducible `liboqs` build script (`deploy/scripts/install_liboqs.sh`), hardened `systemd` unit, multi-arch `Dockerfile` (`linux/amd64`, `linux/arm64`), and GitHub Actions CI workflow.
   - Complete architecture, protocol specification, operator manual, and benchmark documentation.

@@ -133,12 +133,9 @@ class StoreAndForwardBuffer:
                         )
                 else:
                     # drop_oldest until the new message fits within both quotas
-                    while (
-                        count > 0
-                        and (
-                            count + 1 > self._max_messages
-                            or total_bytes + payload_len > self._max_bytes
-                        )
+                    while count > 0 and (
+                        count + 1 > self._max_messages
+                        or total_bytes + payload_len > self._max_bytes
                     ):
                         oldest = self._conn.execute(
                             "SELECT id, payload_bytes FROM outbound_buffer ORDER BY id ASC LIMIT 1;"
@@ -247,9 +244,7 @@ class StoreAndForwardBuffer:
         self, topic: str, payload: bytes, *, created_at_ns: int | None = None
     ) -> int:
         """Async wrapper around :meth:`enqueue`."""
-        return await asyncio.to_thread(
-            self.enqueue, topic, payload, created_at_ns=created_at_ns
-        )
+        return await asyncio.to_thread(self.enqueue, topic, payload, created_at_ns=created_at_ns)
 
     async def apeek_batch(self, limit: int = 32) -> list[BufferedMessage]:
         """Async wrapper around :meth:`peek_batch`."""

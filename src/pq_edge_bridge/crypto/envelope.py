@@ -149,9 +149,7 @@ def pack_envelope(
     """Encrypt ``payload`` with ML-KEM-768 + AES-256-GCM and sign with ML-DSA-65."""
     sender_bytes = sender_id.encode("utf-8")
     if not (1 <= len(sender_bytes) <= MAX_SENDER_ID_BYTES):
-        raise EnvelopeFormatError(
-            f"sender_id UTF-8 length must be 1..{MAX_SENDER_ID_BYTES} bytes"
-        )
+        raise EnvelopeFormatError(f"sender_id UTF-8 length must be 1..{MAX_SENDER_ID_BYTES} bytes")
     topic_bytes = topic.encode("utf-8")
     if len(topic_bytes) > MAX_TOPIC_BYTES:
         raise EnvelopeFormatError(f"topic UTF-8 length must be <= {MAX_TOPIC_BYTES} bytes")

@@ -7,7 +7,7 @@
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3200&pause=1000&color=7C3AED&center=true&vCenter=true&width=720&lines=Defeat+%22Harvest+Now%2C+Decrypt+Later%22+at+the+Edge+%F0%9F%9B%A1%EF%B8%8F;ML-KEM-768+%2B+ML-DSA-65+%2B+AES-256-GCM+over+MQTT+%26+ROS+2+%E2%9A%A1;Zero-Loss+SQLite+WAL+Store-and-Forward+Buffer+%F0%9F%92%BE)](https://github.com/PelleNybe/pq-edge-bridge)
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=for-the-badge)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
+[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
 [![CI](https://img.shields.io/github/actions/workflow/status/PelleNybe/pq-edge-bridge/ci.yml?branch=main&label=CI&style=for-the-badge&logo=github)](.github/workflows/ci.yml)
 [![PQC Standards](https://img.shields.io/badge/PQC-NIST%20FIPS%20203%20%26%20204-7C3AED?style=for-the-badge)](docs/PROTOCOL_SPEC.md)
 [![Architecture](https://img.shields.io/badge/Arch-x86__64%20%7C%20ARM64-059669?style=for-the-badge&logo=linux&logoColor=white)](deploy/docker/Dockerfile)

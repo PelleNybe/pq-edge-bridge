@@ -94,9 +94,7 @@ class TelemetryBridge:
     async def snapshot_metrics(self) -> BridgeMetricsSnapshot:
         """Collect a point-in-time snapshot of bridge and SQLite WAL buffer metrics."""
         buf_stats = await self._buffer.astats()
-        rotations = (
-            self._session_manager.rotation_count if self._session_manager is not None else 0
-        )
+        rotations = self._session_manager.rotation_count if self._session_manager is not None else 0
         return BridgeMetricsSnapshot(
             node_id=self._config.node_id,
             running=self._running,
