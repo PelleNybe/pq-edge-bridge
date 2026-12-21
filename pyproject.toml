@@ -43,7 +43,7 @@ classifiers = [
 ]
 dependencies = [
     "cryptography>=51.0.1",
-    "liboqs-python>=0.16.0.2,<0.17.0",
+    "liboqs-python>=0.16.0.2,<0.18.0",
     "paho-mqtt>=2.2.0",
     "pydantic>=2.14.4",
     "pyyaml>=6.0.4",
